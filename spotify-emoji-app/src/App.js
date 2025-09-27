@@ -5,6 +5,7 @@ import EmojiInput from './components/EmojiInput';
 import SongGrid from './components/SongGrid';
 import { getGenreFromEmoji } from './services/emojiMapping';
 import { searchTracksByGenre, getRandomTracks, initializeSpotifyAPI } from './services/spotifyAPI';
+import { convertPromptToGenre } from './services/openaiAPI';
 
 function App() {
   const [selectedLanguage, setSelectedLanguage] = useState('en');
@@ -74,10 +75,55 @@ function App() {
     }
   };
 
+  const handleTextSubmit = async (textPrompt) => {
+    if (!apiInitialized) {
+      setError('Spotify API not initialized. Please wait and try again.');
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+    setSongs([]);
+
+    try {
+      console.log('🤖 Converting text prompt to genre:', textPrompt);
+
+      // Convert text prompt to genre using OpenAI
+      const genre = await convertPromptToGenre(textPrompt);
+
+      if (!genre) {
+        setError('Could not understand your prompt. Try being more specific!');
+        setLoading(false);
+        return;
+      }
+
+      console.log('🎯 Generated genre from text:', genre);
+
+      // Search for tracks in that genre with language preference
+      const tracks = await searchTracksByGenre(genre, selectedLanguage);
+
+      if (!tracks || tracks.length === 0) {
+        setError('No songs found for that description. Try a different prompt!');
+        setLoading(false);
+        return;
+      }
+
+      // Get 10 random tracks
+      const randomTracks = getRandomTracks(tracks, 10);
+      setSongs(randomTracks);
+
+    } catch (err) {
+      setError('Failed to process your request. Please try again.');
+      console.error('Error:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="App">
       <header className="App-header">
-        <h1>🎵 Emoji Music 🎵</h1>
+        <h1>🎵 MuseWave 🎵</h1>
         <p>Discover music based on your mood!</p>
       </header>
 
@@ -86,7 +132,10 @@ function App() {
           selectedLanguage={selectedLanguage}
           onLanguageChange={handleLanguageChange}
         />
-        <EmojiInput onEmojiSubmit={handleEmojiSubmit} />
+        <EmojiInput
+          onEmojiSubmit={handleEmojiSubmit}
+          onTextSubmit={handleTextSubmit}
+        />
         <SongGrid songs={songs} loading={loading} error={error} />
       </main>
     </div>

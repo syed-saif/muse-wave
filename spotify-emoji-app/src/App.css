@@ -90,6 +90,84 @@
   margin-bottom: 2rem;
 }
 
+/* Input Mode Toggle */
+.input-mode-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  background: #f8f9fa;
+  border-radius: 15px;
+  padding: 0.3rem;
+  margin-bottom: 1.5rem;
+  max-width: 250px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  color: #666;
+  flex: 1;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.mode-btn:hover {
+  background: #e9ecef;
+  color: #333;
+}
+
+.mode-btn.active {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: white;
+  box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+}
+
+/* Text Input Styles */
+.text-input-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.text-prompt-input {
+  width: 100%;
+  border: 3px solid #ddd;
+  border-radius: 15px;
+  padding: 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.3s ease;
+  margin-bottom: 0.5rem;
+}
+
+.text-prompt-input:focus {
+  border-color: #667eea;
+}
+
+.text-prompt-input::placeholder {
+  color: #999;
+  font-style: italic;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
 .emoji-input h2 {
   color: #333;
   margin-bottom: 1.5rem;
@@ -494,6 +572,24 @@
 
   .emoji-input form {
     flex-direction: column;
+  }
+
+  .input-mode-toggle {
+    max-width: 220px;
+    padding: 0.2rem;
+  }
+
+  .mode-btn {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .text-input-container {
+    max-width: 100%;
+  }
+
+  .text-prompt-input {
+    font-size: 0.9rem;
   }
 
   .grid-header h2 {

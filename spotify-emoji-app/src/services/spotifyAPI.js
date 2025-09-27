@@ -1,6 +1,6 @@
-// Spotify credentials (hardcoded for demo)
-const SPOTIFY_CLIENT_ID = '9c5e64bca0cf472695dda4417330045f';
-const SPOTIFY_CLIENT_SECRET = '54e8ef2d91c345cd851bec11ba3dbb26';
+// Spotify credentials from environment variables
+const SPOTIFY_CLIENT_ID = process.env.REACT_APP_SPOTIFY_CLIENT_ID;
+const SPOTIFY_CLIENT_SECRET = process.env.REACT_APP_SPOTIFY_CLIENT_SECRET;
 
 const SPOTIFY_API_BASE = 'https://api.spotify.com/v1';
 const SPOTIFY_ACCOUNTS_BASE = 'https://accounts.spotify.com';
